@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Suja Subedi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Suja Subedi: data and AI engineer, MSc Computer Science student at Aalto University, Helsinki.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one 1080px column; hero pairs the intro with a live spectrogram strip (her audio-ML work); sections are ruled bands with a left label rail on wide screens. */
+:root{
+  --bg:#F4F6F5; --surface:#FFFFFF; --ink:#13181C; --muted:#56616A; --line:#D9DFDC;
+  --accent:#1E55C8; --accent-soft:#E3EAFA; --heat:#E39B2E; --heat-2:#C2410C;
+  --f-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --s-1:.8125rem; --s0:1rem; --s1:1.125rem; --s2:1.5rem; --s3:2.25rem; --s4:clamp(2.75rem,7vw,4.5rem);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1114; --surface:#161B20; --ink:#E6EAEE; --muted:#97A2AC; --line:#262E35;
+  --accent:#86A8FF; --accent-soft:#1B2540; --heat:#F0B04A; --heat-2:#E86A2E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1114; --surface:#161B20; --ink:#E6EAEE; --muted:#97A2AC; --line:#262E35;
+  --accent:#86A8FF; --accent-soft:#1B2540; --heat:#F0B04A; --heat-2:#E86A2E; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:var(--s0);line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font-family:var(--f-mono);font-size:var(--s-1);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+
+/* nav */
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{font-family:var(--f-display);font-weight:700;font-size:1.25rem;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{color:var(--muted);text-decoration:none;font-size:.9375rem}
+.nav ul a:hover{color:var(--ink)}
+@media (max-width:640px){.nav ul li.opt{display:none}.nav ul{gap:16px}}
+
+/* hero */
+.hero{padding-block:72px 48px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero-grid>*{min-width:0}
+.hero h1{font-size:var(--s4);font-weight:700;letter-spacing:-.035em;margin-block:14px 18px}
+.hero .lede{font-size:var(--s1);color:var(--muted);max-width:56ch;margin:0}
+.hero .lede b{color:var(--ink);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:500;font-size:.9375rem;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface);cursor:pointer;font-family:var(--f-body)}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover{opacity:.88}
+.status{display:inline-flex;align-items:center;gap:8px}
+.status i{width:8px;height:8px;border-radius:50%;background:#2E9E5B;box-shadow:0 0 0 4px color-mix(in srgb,#2E9E5B 22%,transparent)}
+
+.scope{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.scope-head{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.scope canvas{display:block;width:100%;height:220px}
+.scope-foot{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px;border-top:1px solid var(--line)}
+.tag{font-family:var(--f-mono);font-size:.75rem;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.plain{background:transparent;border:1px solid var(--line);color:var(--muted)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin-top:56px}
+.stat{padding:22px 18px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-family:var(--f-display);font-size:var(--s3);font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:8px;color:var(--muted);font-size:.875rem;line-height:1.4}
+
+/* sections */
+section.band{padding-block:72px;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:36px;align-items:start}
+.sec-head>.eyebrow{padding-top:.7rem}
+.sec-head h2{font-size:var(--s3);letter-spacing:-.03em;font-weight:700}
+.sec-head p{margin:10px 0 0;color:var(--muted);max-width:60ch}
+.indent{margin-left:232px}
+
+/* projects */
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.card.wide>*{min-width:0}
+.card h3{font-size:var(--s2);letter-spacing:-.02em;font-weight:700}
+.card p{margin:0;color:var(--muted)}
+.card ul{margin:0;padding-left:18px;color:var(--muted)}
+.card li+li{margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.metrics{display:flex;gap:28px;flex-wrap:wrap}
+.metric b{display:block;font-family:var(--f-display);font-size:2rem;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.metric span{font-size:.8125rem;color:var(--muted)}
+.diagram{overflow-x:auto;border:1px dashed var(--line);border-radius:10px;padding:14px;background:var(--bg)}
+.diagram svg{display:block;min-width:440px;width:100%;height:auto}
+.diagram text{font-family:var(--f-mono);font-size:11px;fill:var(--ink)}
+.diagram .sub{fill:var(--muted);font-size:10px}
+.diagram rect{fill:var(--surface);stroke:var(--line)}
+.diagram rect.hl{fill:var(--accent-soft);stroke:var(--accent)}
+.diagram path{stroke:var(--muted);fill:none}
+.diagram polygon{fill:var(--muted)}
+.minor{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.minor .card{padding:22px}
+.minor h3{font-size:var(--s1)}
+
+/* experience */
+.xp{list-style:none;margin:0;padding:0}
+.xp li{display:grid;grid-template-columns:200px 1fr;gap:32px;padding-block:28px;border-top:1px solid var(--line)}
+.xp li:first-child{border-top:0;padding-top:0}
+.xp li>*{min-width:0}
+.when{font-family:var(--f-mono);font-size:.8125rem;color:var(--muted);line-height:1.5}
+.xp h3{font-size:1.25rem;font-weight:700;letter-spacing:-.015em}
+.xp .org{color:var(--accent);font-weight:500;margin:4px 0 10px}
+.xp ul{margin:0;padding-left:18px;color:var(--muted)}
+.xp li li{display:list-item;padding:0;border:0;margin-top:6px}
+
+/* education */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.edu .card h3{font-size:1.25rem}
+.honour{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.honour::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--heat);transform:rotate(45deg)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.skills h3{font-family:var(--f-mono);font-size:var(--s-1);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.skills .tags{margin:0;padding:0}
+
+/* contact */
+.contact{padding-block:88px 56px;border-top:1px solid var(--line)}
+.contact h2{font-size:var(--s4);letter-spacing:-.035em;font-weight:700;max-width:16ch}
+.contact p{color:var(--muted);max-width:56ch;font-size:var(--s1)}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
+.mail code{font-family:var(--f-mono);font-size:1.0625rem;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);user-select:all;word-break:break-all}
+footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);font-size:.875rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero-grid,.card.wide{grid-template-columns:1fr}
+  .sec-head,.xp li{grid-template-columns:1fr;gap:8px}
+  .indent{margin-left:0}
+  .skills{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .hero{padding-block:44px 32px}
+  .proj,.minor,.edu,.skills{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:18px 14px}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  section.band{padding-block:52px}
+  .card{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">suja<span>.</span>s</a>
+    <nav aria-label="Sections"><ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li class="opt"><a href="#education">Education</a></li>
+      <li class="opt"><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Data &amp; AI engineer · Helsinki, Finland</div>
+          <h1>Suja Subedi</h1>
+          <p class="lede">I build <b>data pipelines</b> and <b>machine-learning systems</b>. Most recently I worked with U.S. health-insurance data at IQVIA. I'm now doing an <b>MSc in Computer Science at Aalto University</b> and building <b>Weft</b>, an ML system that reads clothing care labels.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">View projects</a>
+            <a class="btn" href="https://www.linkedin.com/in/suza-subedi/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="btn" href="https://github.com/suzasubedi" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="btn" href="#contact">Get in touch</a>
+            <a class="btn" href="Suja_Subedi_CV.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+          </div>
+          <p class="eyebrow status" style="margin-top:22px"><i></i>Open to summer 2027 traineeships</p>
+        </div>
+        <figure class="scope" style="margin:0" aria-label="Animated spectrogram illustration">
+          <div class="scope-head"><span>spectrogram · 16 kHz mono</span><span>0–8 kHz</span></div>
+          <canvas id="spec" aria-hidden="true"></canvas>
+          <figcaption class="scope-foot">
+            <span class="tag">YAMNet embeddings</span><span class="tag">SVM</span><span class="tag plain">fire</span><span class="tag plain">fall</span><span class="tag plain">scream</span><span class="tag plain">glass break</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>97%</b><span>accuracy detecting hazardous sound events</span></div>
+        <div class="stat"><b>77%</b><span>of care labels read exactly right, up from 47.5%</span></div>
+        <div class="stat"><b>1st</b><span>in class, BSc IT, summa cum laude (GPA 3.8)</span></div>
+        <div class="stat"><b>57 s</b><span>to stream-process 24 GB of stock tick data</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Projects</div>
+        <div><h2>Things I've built</h2><p>Applied ML and data systems, from clothing labels and stock ticks to microphones and WiFi radio.</p></div>
+      </div>
+
+      <div class="proj">
+        <article class="card">
+          <div class="eyebrow">ML · Web · Helsinki · 2026 – present</div>
+          <h3>Weft</h3>
+          <p>A website, styled like a fashion magazine, that grades clothing A to E on sustainability. The grade combines the item's fibres (MADE-BY benchmark) and the brand's supply-chain transparency (Fashion Transparency Index), then suggests lower-impact alternatives.</p>
+          <ul>
+            <li>Synthetic data pipeline: 2,900 labelled care-label photos in 10 languages and 6 layouts, with three damage levels and unseen typefaces in the test set.</li>
+            <li>Three-stage reader: a token tagger, a fibre-name normaliser for 25 fibres (it maps "C0TTON" or "Baumwolle" to cotton), and a repair step that uses the rule that each garment part adds up to 100%.</li>
+            <li>Care-label photos are read in the browser with Tesseract.js, so they never leave the device. 61 unit tests.</li>
+          </ul>
+          <div class="metrics">
+            <div class="metric"><b>77.0%</b><span>labels read exactly right<br>vs 47.5% rule-based</span></div>
+            <div class="metric"><b>97–98%</b><span>on clean or mildly<br>damaged photos</span></div>
+          </div>
+          <p style="font-size:.875rem">Results so far are on 600 held-out synthetic labels. Next: a test set of 200+ real care-label photos.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Tesseract OCR</span><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Vercel</span></div>
+        </article>
+        <article class="card">
+          <div class="eyebrow">Stream processing · Aalto University · 2026</div>
+          <h3>Detecting trading trends in financial tick data</h3>
+          <p>An Apache Flink streaming job in Java for the DEBS 2022 Grand Challenge, built in a team of 3. For every stock symbol it computes two moving averages over 5-minute windows and flags buy/sell signals when they cross.</p>
+          <ul>
+            <li>Processes a full week of data (24 GB, 289M rows, 4,970 symbols) in 57 s on a laptop, 30× faster than our first PyFlink version.</li>
+            <li>Found a parsing rule that silently dropped 91.7% of price events.</li>
+            <li>Results are identical at every level of parallelism, checked with JUnit tests and output comparisons.</li>
+          </ul>
+          <div class="metrics">
+            <div class="metric"><b>57 s</b><span>for 24 GB of<br>tick data</span></div>
+            <div class="metric"><b>30×</b><span>faster than<br>PyFlink</span></div>
+          </div>
+          <div class="tags"><span class="tag">Java</span><span class="tag">Apache Flink</span><span class="tag">Python</span><span class="tag">JUnit</span></div>
+          <a href="https://github.com/Meratyn/scalable-systems-project" target="_blank" rel="noopener">View code on GitHub ↗</a>
+        </article>
+        <article class="card wide">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="eyebrow">Audio ML · Baksters, Bangkok · 2021–22</div>
+            <h3>Sound-based AI home security</h3>
+            <p>An end-to-end system that listens for danger: fire alarms, falls, screams, breaking glass and crying. I started with Keras/TensorFlow classifiers, then moved to transfer learning with pretrained YAMNet embeddings and an SVM, which reached 97% accuracy on hazardous events.</p>
+            <p>I extended it to recognise door sounds, so it could track entry, exit and human presence in the home.</p>
+            <div class="metrics">
+              <div class="metric"><b>97%</b><span>hazard-event accuracy</span></div>
+              <div class="metric"><b>2</b><span>telecom clients demoed<br>(True Corp., AIS)</span></div>
+            </div>
+            <div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow / Keras</span><span class="tag">YAMNet</span><span class="tag">scikit-learn</span><span class="tag">Transfer learning</span></div>
+          </div>
+          <div class="diagram" role="img" aria-label="Pipeline: microphone audio at 16 kHz goes to YAMNet, which produces 1024-dimensional embeddings, then an SVM classifies the event.">
+            <svg viewBox="0 0 440 250">
+              <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0,0 8,4 0,8"/></marker></defs>
+              <rect x="10" y="20" width="130" height="48" rx="8"/><text x="22" y="41">Microphone</text><text class="sub" x="22" y="57">16 kHz mono audio</text>
+              <path d="M140 44 H170" marker-end="url(#ar)"/>
+              <rect x="172" y="20" width="120" height="48" rx="8"/><text x="184" y="41">Log-mel frames</text><text class="sub" x="184" y="57">0.96 s windows</text>
+              <path d="M232 68 V98" marker-end="url(#ar)"/>
+              <rect class="hl" x="152" y="100" width="160" height="48" rx="8"/><text x="164" y="121">YAMNet (pretrained)</text><text class="sub" x="164" y="137">1024-d embeddings</text>
+              <path d="M232 148 V178" marker-end="url(#ar)"/>
+              <rect class="hl" x="172" y="180" width="120" height="48" rx="8"/><text x="184" y="201">SVM classifier</text><text class="sub" x="184" y="217">trained on my data</text>
+              <path d="M292 204 H322" marker-end="url(#ar)"/>
+              <rect x="324" y="150" width="106" height="96" rx="8"/><text x="336" y="171">Events</text><text class="sub" x="336" y="189">fire · fall</text><text class="sub" x="336" y="205">scream · glass</text><text class="sub" x="336" y="221">crying · door</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="card wide">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="eyebrow">Wireless sensing research · 2022</div>
+            <h3>WiFi-based fall detection</h3>
+            <p>Fall detection without cameras. Two ESP32 boards, one as access point and one as station, stream WiFi Channel State Information: the fine-grained amplitude of every subcarrier. A person falling disturbs that signal in a recognisable way.</p>
+            <p>I built and labelled the dataset myself, extracted features, and trained supervised classifiers. I then tested how well they held up under real-world noise and multipath interference.</p>
+            <div class="metrics">
+              <div class="metric"><b>8,880</b><span>labelled recordings</span></div>
+              <div class="metric"><b>0</b><span>cameras needed</span></div>
+            </div>
+            <div class="tags"><span class="tag">Python</span><span class="tag">ESP32</span><span class="tag">Signal processing</span><span class="tag">Feature engineering</span><span class="tag">scikit-learn</span></div>
+          </div>
+          <div class="diagram" role="img" aria-label="Pipeline: an ESP32 access point and ESP32 station exchange WiFi packets; per-subcarrier CSI amplitudes go to feature extraction and then a classifier that outputs fall or no fall.">
+            <svg viewBox="0 0 440 250">
+              <rect x="10" y="20" width="110" height="48" rx="8"/><text x="22" y="41">ESP32 · AP</text><text class="sub" x="22" y="57">transmitter</text>
+              <rect x="320" y="20" width="110" height="48" rx="8"/><text x="332" y="41">ESP32 · STA</text><text class="sub" x="332" y="57">receiver</text>
+              <path d="M120 44 C170 10, 270 10, 318 40" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+              <path d="M120 50 C170 80, 270 80, 318 50" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+              <text class="sub" x="176" y="50">multipath through room</text>
+              <path d="M375 68 V98" marker-end="url(#ar)"/>
+              <rect x="270" y="100" width="160" height="48" rx="8"/><text x="282" y="121">CSI per subcarrier</text><text class="sub" x="282" y="137">amplitude over time</text>
+              <path d="M270 124 H222" marker-end="url(#ar)"/>
+              <rect class="hl" x="60" y="100" width="160" height="48" rx="8"/><text x="72" y="121">Feature extraction</text><text class="sub" x="72" y="137">windowed statistics</text>
+              <path d="M140 148 V178" marker-end="url(#ar)"/>
+              <rect class="hl" x="60" y="180" width="160" height="48" rx="8"/><text x="72" y="201">Supervised classifier</text><text class="sub" x="72" y="217">8,880 labelled samples</text>
+              <path d="M220 204 H268" marker-end="url(#ar)"/>
+              <rect x="270" y="180" width="160" height="48" rx="8"/><text x="282" y="201">fall / no fall</text><text class="sub" x="282" y="217">privacy-preserving</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="band" id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Experience</div>
+        <div><h2>Where I've worked</h2><p>Healthcare insurance data, climate finance research, fintech engineering and AI.</p></div>
+      </div>
+      <ol class="xp">
+        <li>
+          <div class="when">Jul 2025 – Jul 2026<br>Kathmandu, Nepal</div>
+          <div>
+            <h3>Data Analyst</h3>
+            <div class="org">CedarGate Technologies / IQVIA</div>
+            <ul>
+              <li>Standardised data schemas and mapped key elements (member demographics, relationship codes, member-month metrics) in U.S. healthcare insurance data for clients Aon and WTW, using in-house tools.</li>
+              <li>Documented data processes and mapping logic, and mentored new hires across several teams on consistent validation practices.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="when">Mar 2024 – Apr 2025<br>Kathmandu, Nepal (remote)</div>
+          <div>
+            <h3>Software Developer / Data Science Research Intern</h3>
+            <div class="org">IFSD, Australia</div>
+            <ul>
+              <li>Analysed climate finance flows across 12 climate-vulnerable countries: how funding is distributed, allocated and how effective it is.</li>
+              <li>Designed and built the organisation's website, turning research and organisational needs into a usable platform.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="when">Nov 2022 – Feb 2023<br>Bangkok, Thailand</div>
+          <div>
+            <h3>Full Stack Development Intern</h3>
+            <div class="org">Agoda · FinTech engineering</div>
+            <ul>
+              <li>Built front-end and back-end features for an internal employee tool with Scala, React, Redux, SQL and Grafana.</li>
+              <li>Worked with Finance Operations to design and optimise SQL workflows from their business requirements.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="when">Sep 2021 – Jan 2022<br>Bangkok, Thailand</div>
+          <div>
+            <h3>AI Engineer Intern</h3>
+            <div class="org">Baksters · angel-backed AI startup</div>
+            <ul>
+              <li>Created an end-to-end sound-based detection system as part of the core perception and sensor AI team.</li>
+              <li>Led technical demos and client presentations for True Corp. and Advanced Info Service (AIS).</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="education">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Education</div>
+        <div><h2>Study</h2></div>
+      </div>
+      <div class="edu">
+        <article class="card">
+          <div class="eyebrow">Espoo, Finland · expected Aug 2028</div>
+          <h3>MSc Computer Science<br>Aalto University</h3>
+          <p>Coursework includes Supervised Machine Learning, Scalable Systems and Data Management, Cloud Software and Systems, Information Security, and Fundamentals of Investments.</p>
+        </article>
+        <article class="card">
+          <div class="eyebrow">Bangkok, Thailand · graduated Jun 2023</div>
+          <h3>BSc Information Technology<br>Assumption University</h3>
+          <span class="honour">1st in class · summa cum laude · GPA 3.8</span>
+          <p>Majored in Informatics and Data Science.</p>
+          <p>Rector's Certificate of Honors for high GPA four years in a row. Team Leader in AIESEC's People Management department.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Skills</div>
+        <div><h2>Toolkit</h2></div>
+      </div>
+      <div class="skills">
+        <div><h3>Data</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Apache Flink</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Jupyter</span></div></div>
+        <div><h3>Machine learning &amp; AI</h3><div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">scikit-learn</span><span class="tag">Deep learning</span><span class="tag">Transfer learning</span><span class="tag">Tesseract OCR</span></div></div>
+        <div><h3>Software</h3><div class="tags"><span class="tag">Java</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Scala</span><span class="tag">HTML / CSS</span><span class="tag">WordPress</span></div></div>
+        <div><h3>Databases &amp; cloud</h3><div class="tags"><span class="tag">Firebase</span><span class="tag">MongoDB</span><span class="tag">Microsoft Azure</span></div></div>
+        <div><h3>Tools</h3><div class="tags"><span class="tag plain">Git</span><span class="tag plain">GitHub</span><span class="tag plain">GitLab</span><span class="tag plain">Conda</span><span class="tag plain">Figma</span><span class="tag plain">Microsoft 365</span></div></div>
+        <div><h3>Languages</h3><div class="tags"><span class="tag plain">English · fluent</span><span class="tag plain">Nepali · fluent</span><span class="tag plain">Hindi · fluent</span><span class="tag plain">Finnish · learning</span><span class="tag plain">Spanish · beginner</span><span class="tag plain">Korean · beginner</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="eyebrow">Contact</div>
+      <h2>Let's work on data together.</h2>
+      <p>I'm looking for summer 2027 traineeships in data engineering, analytics and AI in Helsinki or Espoo. Email is the fastest way to reach me.</p>
+      <div class="mail">
+        <code id="email">suzasubedi@gmail.com</code>
+        <button class="btn" id="copy" type="button">Copy email</button>
+        <a class="btn" href="https://www.linkedin.com/in/suza-subedi/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/suzasubedi" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Suja Subedi</span><span>Helsinki, Finland</span></div></footer>
+
+<script>
+(function(){
+  // Copy email
+  var btn=document.getElementById('copy');
+  btn.addEventListener('click',function(){
+    var t=document.getElementById('email').textContent;
+    var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy email'},1600)};
+    var fallback=function(){var r=document.createRange();r.selectNodeContents(document.getElementById('email'));var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected, press ⌘C';};
+    try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
+  });
+
+  // Spectrogram strip: synthetic audio-like energy with harmonic events, scrolling left.
+  var c=document.getElementById('spec'),ctx=c.getContext('2d');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var BINS=48,COLW=4,cols=[],t=0,W=0,H=0,dpr=1;
+  function tok(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+  function hexRgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(function(x){return x+x}).join('');var n=parseInt(h,16);return[(n>>16)&255,(n>>8)&255,n&255]}
+  var pal;
+  function readPal(){pal={bg:hexRgb(tok('--surface')),a:hexRgb(tok('--accent')),h:hexRgb(tok('--heat')),h2:hexRgb(tok('--heat-2'))}}
+  function mix(p,q,k){return[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k,p[2]+(q[2]-p[2])*k]}
+  function color(v){ // 0..1 -> surface -> accent -> heat -> heat-2
+    var r;
+    if(v<.45)r=mix(pal.bg,pal.a,v/.45*.55);
+    else if(v<.75)r=mix(mix(pal.bg,pal.a,.55),pal.h,(v-.45)/.3);
+    else r=mix(pal.h,pal.h2,Math.min(1,(v-.75)/.25));
+    return 'rgb('+(r[0]|0)+','+(r[1]|0)+','+(r[2]|0)+')';
+  }
+  var ev=null;
+  function column(){
+    t++;
+    if(!ev&&Math.random()<.035){var kinds=[{f:[6,12,18,24],d:26},{f:[30,31,32,33,34,35],d:14},{f:[9,10,20,21],d:40},{f:[40,41,42,43,44,45,46],d:6}];ev=Object.assign({age:0},kinds[(Math.random()*kinds.length)|0])}
+    var col=new Array(BINS);
+    for(var b=0;b<BINS;b++){
+      var base=.10+.16*Math.exp(-b/9)+Math.random()*.08+.05*Math.sin(t*.07+b*.3);
+      col[b]=base;
+    }
+    if(ev){var env=Math.sin(Math.PI*ev.age/ev.d);ev.f.forEach(function(f){for(var k=-1;k<=1;k++){var bb=f+k;if(bb>=0&&bb<BINS)col[bb]+= (k===0?.75:.3)*env*(.8+Math.random()*.25)}});ev.age++;if(ev.age>ev.d)ev=null}
+    return col;
+  }
+  function size(){
+    dpr=Math.min(2,window.devicePixelRatio||1);
+    W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    var need=Math.ceil(W/COLW)+1;while(cols.length<need)cols.push(column());
+    readPal();draw();
+  }
+  function draw(){
+    var bh=H/BINS;
+    ctx.fillStyle=color(0);ctx.fillRect(0,0,W,H);
+    for(var i=0;i<cols.length;i++){var x=W-(cols.length-i)*COLW;if(x<-COLW)continue;
+      for(var b=0;b<BINS;b++){ctx.fillStyle=color(Math.min(1,cols[i][b]));ctx.fillRect(x,H-(b+1)*bh,COLW+.5,bh+.5)}}
+  }
+  // warm up so first frame already shows events
+  for(var i=0;i<260;i++)cols.push(column());
+  size();
+  addEventListener('resize',size);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){readPal();draw()});
+  new MutationObserver(function(){readPal();draw()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  if(!reduce){
+    var last=0;
+    (function loop(ts){if(ts-last>55){cols.push(column());if(cols.length>Math.ceil(W/COLW)+2)cols.shift();draw();last=ts}requestAnimationFrame(loop)})(0);
+  }
+})();
+</script>
+
+</body>
+</html>
