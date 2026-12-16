@@ -98,6 +98,11 @@ section.band{padding-block:72px;border-top:1px solid var(--line)}
 .metrics{display:flex;gap:28px;flex-wrap:wrap}
 .metric b{display:block;font-family:var(--f-display);font-size:2rem;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
 .metric span{font-size:.8125rem;color:var(--muted)}
+.results{border:1px dashed var(--line);border-radius:10px;padding:20px;background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:22px 20px;align-content:start;align-self:start}
+.results .metric span{display:block;margin-top:6px;line-height:1.4}
+.results h4{grid-column:1/-1;margin:0;font-family:var(--f-mono);font-size:var(--s-1);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.results .note{grid-column:1/-1;margin:0;font-size:.875rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.links{display:flex;flex-wrap:wrap;gap:18px}
 .diagram{overflow-x:auto;border:1px dashed var(--line);border-radius:10px;padding:14px;background:var(--bg)}
 .diagram svg{display:block;min-width:440px;width:100%;height:auto}
 .diagram text{font-family:var(--f-mono);font-size:11px;fill:var(--ink)}
@@ -202,7 +207,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
       <div class="stats">
         <div class="stat"><b>97%</b><span>accuracy detecting hazardous sound events</span></div>
-        <div class="stat"><b>77%</b><span>of care labels read exactly right, up from 47.5%</span></div>
+        <div class="stat"><b>83%</b><span>of care labels read exactly right, up from 47.5% rule-based</span></div>
         <div class="stat"><b>1st</b><span>in class, BSc IT, summa cum laude (GPA 3.8)</span></div>
         <div class="stat"><b>57 s</b><span>to stream-process 24 GB of stock tick data</span></div>
       </div>
@@ -217,37 +222,53 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
 
       <div class="proj">
-        <article class="card">
-          <div class="eyebrow">ML · Web · Helsinki · 2026 – present</div>
-          <h3>Weft</h3>
-          <p>A website, styled like a fashion magazine, that grades clothing A to E on sustainability. The grade combines the item's fibres (MADE-BY benchmark) and the brand's supply-chain transparency (Fashion Transparency Index), then suggests lower-impact alternatives.</p>
-          <ul>
-            <li>Synthetic data pipeline: 2,900 labelled care-label photos in 10 languages and 6 layouts, with three damage levels and unseen typefaces in the test set.</li>
-            <li>Three-stage reader: a token tagger, a fibre-name normaliser for 25 fibres (it maps "C0TTON" or "Baumwolle" to cotton), and a repair step that uses the rule that each garment part adds up to 100%.</li>
-            <li>Care-label photos are read in the browser with Tesseract.js, so they never leave the device. 61 unit tests.</li>
-          </ul>
-          <div class="metrics">
-            <div class="metric"><b>77.0%</b><span>labels read exactly right<br>vs 47.5% rule-based</span></div>
-            <div class="metric"><b>97–98%</b><span>on clean or mildly<br>damaged photos</span></div>
+        <article class="card wide">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="eyebrow">Machine learning · Data analysis · Helsinki · 2026</div>
+            <h3>Weft (ongoing)</h3>
+            <p>A live web app that grades clothing A to E on sustainability from a care-label photo, a product link or typed text. The grade combines fibre impact (MADE-BY benchmark) with brand transparency (Fashion Transparency Index).</p>
+            <ul>
+              <li><b>Data:</b> a synthetic pipeline that generates care labels in 10 languages and 6 layouts, renders them as photos with three levels of damage, runs real OCR, and aligns the OCR text with the correct answers character by character. 2,900 labelled examples, with unseen typefaces in the test set.</li>
+              <li><b>Model:</b> a three-stage reader in scikit-learn. A token tagger finds percentages, fibres and garment parts; a character n-gram normaliser maps names like "C0TTON" or "Baumwolle" to 25 fibres; a repair step uses the rule that each part adds up to 100%. 77% exact match vs 47.5% for the rule-based reader.</li>
+              <li><b>Error analysis:</b> an upper-bound test showed a better tagger would add only 0.3 points, so I improved the OCR input instead. An image clean-up cascade raised exact match to 83%, and heavily damaged photos from 28% to 50%.</li>
+              <li><b>Deployment:</b> the model runs in the browser at 300 KB, with output identical to the Python model on all 900 test labels. A review flag catches 134 of 139 errors, so unflagged readings are 98.9% correct.</li>
+              <li><b>Eco-label analysis:</b> 276 real Zara products, analysed with SQL and Python. Eco-labelled items matched regular ones on the care label (+0.5 points). Their +26.5-point advantage (95% CI 22–31) came only from claims not visible on the label, and they were 27% cheaper (regression with category fixed effects).</li>
+              <li><b>Practice:</b> a fixed train/dev/test split with tuning on dev only, error analysis by damage, layout and language, plus a model card, data card and reproducible data generation.</li>
+            </ul>
+            <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">SQL</span><span class="tag">NumPy</span><span class="tag">Tesseract OCR</span><span class="tag">Pillow</span><span class="tag">pytest</span><span class="tag plain">React</span><span class="tag plain">TypeScript</span><span class="tag plain">Vercel</span></div>
+            <div class="links"><a href="https://weft-five.vercel.app" target="_blank" rel="noopener">Try it live ↗</a><a href="https://github.com/suzasubedi/weft" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
           </div>
-          <p style="font-size:.875rem">Results so far are on 600 held-out synthetic labels. Next: a test set of 200+ real care-label photos.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Tesseract OCR</span><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Vercel</span></div>
+          <div class="results">
+            <h4>Results</h4>
+            <div class="metric"><b>83%</b><span>labels read exactly right, up from 77% (47.5% rule-based)</span></div>
+            <div class="metric"><b>98.9%</b><span>of unflagged readings correct</span></div>
+            <div class="metric"><b>28→50%</b><span>exact match on heavily damaged photos</span></div>
+            <div class="metric"><b>300 KB</b><span>in-browser model, identical to Python on 900 test labels</span></div>
+            <div class="metric"><b>+0.5</b><span>points: eco-labelled vs regular items on the care label</span></div>
+            <div class="metric"><b>27%</b><span>cheaper: no price premium for eco-labelled items</span></div>
+            <p class="note">ML results so far are on held-out synthetic labels. Next: validating the reader on real care-label photos, benchmarking it against an LLM for accuracy and cost per label, and extending the eco-label analysis to more fast-fashion brands.</p>
+          </div>
         </article>
-        <article class="card">
-          <div class="eyebrow">Stream processing · Aalto University · 2026</div>
-          <h3>Detecting trading trends in financial tick data</h3>
-          <p>An Apache Flink streaming job in Java for the DEBS 2022 Grand Challenge, built in a team of 3. For every stock symbol it computes two moving averages over 5-minute windows and flags buy/sell signals when they cross.</p>
-          <ul>
-            <li>Processes a full week of data (24 GB, 289M rows, 4,970 symbols) in 57 s on a laptop, 30× faster than our first PyFlink version.</li>
-            <li>Found a parsing rule that silently dropped 91.7% of price events.</li>
-            <li>Results are identical at every level of parallelism, checked with JUnit tests and output comparisons.</li>
-          </ul>
-          <div class="metrics">
-            <div class="metric"><b>57 s</b><span>for 24 GB of<br>tick data</span></div>
-            <div class="metric"><b>30×</b><span>faster than<br>PyFlink</span></div>
+        <article class="card wide">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="eyebrow">Stream processing · Aalto University · 2026</div>
+            <h3>Detecting trading trends in financial tick data</h3>
+            <p>An Apache Flink streaming job in Java for the DEBS 2022 Grand Challenge, built in a team of 3. For every stock symbol it computes two moving averages over 5-minute windows and flags buy/sell signals when they cross.</p>
+            <ul>
+              <li>Processes a full week of data (24 GB, 289M rows, 4,970 symbols) in 57 s on a laptop, 30× faster than our first PyFlink version.</li>
+              <li>Found a parsing rule that silently dropped 91.7% of price events.</li>
+              <li>Results are identical at every level of parallelism, checked with JUnit tests and output comparisons.</li>
+            </ul>
+            <div class="tags"><span class="tag">Java</span><span class="tag">Apache Flink</span><span class="tag">Python</span><span class="tag">JUnit</span></div>
+            <div class="links"><a href="https://github.com/suzasubedi/trading-trends-flink" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
           </div>
-          <div class="tags"><span class="tag">Java</span><span class="tag">Apache Flink</span><span class="tag">Python</span><span class="tag">JUnit</span></div>
-          <a href="https://github.com/Meratyn/scalable-systems-project" target="_blank" rel="noopener">View code on GitHub ↗</a>
+          <div class="results">
+            <h4>Results</h4>
+            <div class="metric"><b>57 s</b><span>for a full week (24 GB) of tick data</span></div>
+            <div class="metric"><b>30×</b><span>faster than our PyFlink prototype</span></div>
+            <div class="metric"><b>91.7%</b><span>of price events recovered after fixing a parsing rule</span></div>
+            <div class="metric"><b>4,970</b><span>stock symbols tracked</span></div>
+          </div>
         </article>
         <article class="card wide">
           <div style="display:flex;flex-direction:column;gap:14px">
