@@ -1,9 +1,11 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Suja Subedi</title>
+<meta name="claude:search" content="A personal portfolio site for a data and machine-learning engineer. Visitors read about projects, work experience, education and skills, with pipeline diagrams, results panels and charts for each project. It has a clean light and dark layout with an animated spectrogram in the header. Also known as a CV website or developer portfolio.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Suja Subedi: data and AI engineer, MSc Computer Science student at Aalto University, Helsinki.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +15,7 @@
 /* Layout: one 1080px column; hero pairs the intro with a live spectrogram strip (her audio-ML work); sections are ruled bands with a left label rail on wide screens. */
 :root{
   --bg:#F4F6F5; --surface:#FFFFFF; --ink:#13181C; --muted:#56616A; --line:#D9DFDC;
-  --accent:#1E55C8; --accent-soft:#E3EAFA; --heat:#E39B2E; --heat-2:#C2410C;
+  --accent:#1E55C8; --accent-soft:#E3EAFA; --heat:#E39B2E; --heat-2:#C2410C; --c1:#1E55C8; --c2:#E39B2E; --c-muted:#B9C2BE; --grid:#E4E8E6;
   --f-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
   --f-body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -21,10 +23,10 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0E1114; --surface:#161B20; --ink:#E6EAEE; --muted:#97A2AC; --line:#262E35;
-  --accent:#86A8FF; --accent-soft:#1B2540; --heat:#F0B04A; --heat-2:#E86A2E; color-scheme:dark}}
+  --accent:#86A8FF; --accent-soft:#1B2540; --heat:#F0B04A; --heat-2:#E86A2E; --c1:#6A8FEE; --c2:#CF8E26; --c-muted:#46515A; --grid:#232B32; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0E1114; --surface:#161B20; --ink:#E6EAEE; --muted:#97A2AC; --line:#262E35;
-  --accent:#86A8FF; --accent-soft:#1B2540; --heat:#F0B04A; --heat-2:#E86A2E; color-scheme:dark}
+  --accent:#86A8FF; --accent-soft:#1B2540; --heat:#F0B04A; --heat-2:#E86A2E; --c1:#6A8FEE; --c2:#CF8E26; --c-muted:#46515A; --grid:#232B32; color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -103,6 +105,39 @@ section.band{padding-block:72px;border-top:1px solid var(--line)}
 .results h4{grid-column:1/-1;margin:0;font-family:var(--f-mono);font-size:var(--s-1);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .results .note{grid-column:1/-1;margin:0;font-size:.875rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
 .links{display:flex;flex-wrap:wrap;gap:18px}
+.figrow{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.figrow>*{min-width:0}
+.fig{margin:0;display:flex;flex-direction:column;gap:8px}
+.fig figcaption{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);letter-spacing:.04em}
+.fig .diagram{flex:1}
+.chart{border:1px dashed var(--line);border-radius:10px;padding:14px;background:var(--bg);overflow-x:auto;flex:1}
+.chart svg{display:block;min-width:340px;width:100%;height:auto}
+.chart text{font-family:var(--f-body);font-size:11px;fill:var(--muted)}
+.chart .lab{fill:var(--ink);font-size:11.5px}
+.chart .val{fill:var(--ink);font-family:var(--f-mono);font-size:11px;font-weight:500}
+.chart .val.strong{font-weight:700}
+.chart .gridl{stroke:var(--grid);stroke-width:1}
+.chart .axis{stroke:var(--line);stroke-width:1}
+.chart .hit{fill:transparent}
+.chart .row:hover .bar,.chart .pt:hover circle{opacity:.85}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8125rem;color:var(--muted);margin:0}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.tablev{font-size:.8125rem;color:var(--muted)}
+.tablev summary{cursor:pointer}
+.tablev table{border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+.tablev td,.tablev th{padding:4px 10px;border-bottom:1px solid var(--line);text-align:left}
+.tablev th{font-weight:600;color:var(--ink)}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.75rem;padding:6px 9px;border-radius:6px;max-width:240px;line-height:1.4}
+.shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.shots>.fig-h{grid-column:1/-1;margin:0;font-family:var(--f-mono);font-size:.75rem;color:var(--muted);letter-spacing:.04em}
+.shot{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.shot a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000}
+.shot a:hover{border-color:var(--ink)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:.8125rem;color:var(--muted);line-height:1.45}
+.shots.one{grid-template-columns:1fr}
+@media (max-width:900px){.figrow{grid-template-columns:1fr}}
+@media (max-width:640px){.shots{grid-template-columns:1fr}}
 .diagram{overflow-x:auto;border:1px dashed var(--line);border-radius:10px;padding:14px;background:var(--bg)}
 .diagram svg{display:block;min-width:440px;width:100%;height:auto}
 .diagram text{font-family:var(--f-mono);font-size:11px;fill:var(--ink)}
@@ -192,7 +227,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
             <a class="btn" href="https://www.linkedin.com/in/suza-subedi/" target="_blank" rel="noopener">LinkedIn ↗</a>
             <a class="btn" href="https://github.com/suzasubedi" target="_blank" rel="noopener">GitHub ↗</a>
             <a class="btn" href="#contact">Get in touch</a>
-            <a class="btn" href="Suja_Subedi_CV.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
           </div>
           <p class="eyebrow status" style="margin-top:22px"><i></i>Open to summer 2027 traineeships</p>
         </div>
@@ -226,38 +260,78 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <div style="display:flex;flex-direction:column;gap:14px">
             <div class="eyebrow">Machine learning · Data analysis · Helsinki · 2026</div>
             <h3>Weft (ongoing)</h3>
-            <p>A live web app that grades clothing A to E on sustainability from a care-label photo, a product link or typed text. The grade combines fibre impact (MADE-BY benchmark) with brand transparency (Fashion Transparency Index).</p>
+            <p>A live web app that grades clothing A–E on sustainability from a care-label photo, a product link or typed text.</p>
             <ul>
-              <li><b>Data:</b> a synthetic pipeline that generates care labels in 10 languages and 6 layouts, renders them as photos with three levels of damage, runs real OCR, and aligns the OCR text with the correct answers character by character. 2,900 labelled examples, with unseen typefaces in the test set.</li>
-              <li><b>Model:</b> a three-stage reader in scikit-learn. A token tagger finds percentages, fibres and garment parts; a character n-gram normaliser maps names like "C0TTON" or "Baumwolle" to 25 fibres; a repair step uses the rule that each part adds up to 100%. 77% exact match vs 47.5% for the rule-based reader.</li>
-              <li><b>Error analysis:</b> an upper-bound test showed a better tagger would add only 0.3 points, so I improved the OCR input instead. An image clean-up cascade raised exact match to 83%, and heavily damaged photos from 28% to 50%.</li>
-              <li><b>Deployment:</b> the model runs in the browser at 300 KB, with output identical to the Python model on all 900 test labels. A review flag catches 134 of 139 errors, so unflagged readings are 98.9% correct.</li>
-              <li><b>Eco-label analysis:</b> 276 real Zara products, analysed with SQL and Python. Eco-labelled items matched regular ones on the care label (+0.5 points). Their +26.5-point advantage (95% CI 22–31) came only from claims not visible on the label, and they were 27% cheaper (regression with category fixed effects).</li>
-              <li><b>Practice:</b> a fixed train/dev/test split with tuning on dev only, error analysis by damage, layout and language, plus a model card, data card and reproducible data generation.</li>
+              <li><b>Synthetic data:</b> no public dataset of care-label photos exists, so I built one. A generator writes realistic labels in 10 languages and 6 layouts, including shell, lining and filling. It renders them as photos with three levels of damage, runs real OCR, and lines the OCR text up with the true answer character by character. That gave 2,900 labelled examples, with a test set in typefaces never seen in training.</li>
+              <li><b>Model:</b> three small trained stages instead of one big model. A tagger marks percentages, fibre names and garment parts. A character n-gram normaliser maps typos and translations, like "C0TTON" or "Baumwolle", to one of 25 fibres. An assembler fixes OCR misreads using the translations and the rule that each part adds up to 100%, and flags readings it is unsure of. It reads 77% of labels exactly right, vs 47.5% for hand-written rules.</li>
+              <li><b>Error analysis:</b> an upper-bound test showed a better tagger would add only 0.3 points, so I improved the OCR input instead. An image clean-up pass lifted exact match to 83%, and tilt correction took rotated labels from 25% to 72%.</li>
+              <li><b>Deployment:</b> the model runs in the browser at 300 KB, so photos never leave the device.</li>
+              <li><b>Eco-label analysis:</b> Zara's eco items match regular ones on the care label and cost 27% less.</li>
             </ul>
             <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">SQL</span><span class="tag">NumPy</span><span class="tag">Tesseract OCR</span><span class="tag">Pillow</span><span class="tag">pytest</span><span class="tag plain">React</span><span class="tag plain">TypeScript</span><span class="tag plain">Vercel</span></div>
             <div class="links"><a href="https://weft-five.vercel.app" target="_blank" rel="noopener">Try it live ↗</a><a href="https://github.com/suzasubedi/weft" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
           </div>
           <div class="results">
             <h4>Results</h4>
-            <div class="metric"><b>83%</b><span>labels read exactly right, up from 77% (47.5% rule-based)</span></div>
-            <div class="metric"><b>98.9%</b><span>of unflagged readings correct</span></div>
-            <div class="metric"><b>28→50%</b><span>exact match on heavily damaged photos</span></div>
-            <div class="metric"><b>300 KB</b><span>in-browser model, identical to Python on 900 test labels</span></div>
-            <div class="metric"><b>+0.5</b><span>points: eco-labelled vs regular items on the care label</span></div>
-            <div class="metric"><b>27%</b><span>cheaper: no price premium for eco-labelled items</span></div>
-            <p class="note">ML results so far are on held-out synthetic labels. Next: validating the reader on real care-label photos, benchmarking it against an LLM for accuracy and cost per label, and extending the eco-label analysis to more fast-fashion brands.</p>
+            <div class="metric"><b>83%</b><span>labels read exactly right (47.5% with rules)</span></div>
+            <div class="metric"><b>98.9%</b><span>correct when it doesn't ask you to check</span></div>
+            <div class="metric"><b>25→72%</b><span>on tilted photos, after tilt correction</span></div>
+            <div class="metric"><b>300 KB</b><span>model running in the browser</span></div>
+            <div class="metric"><b>+0.5</b><span>points: eco vs regular, as labelled</span></div>
+            <div class="metric"><b>−27%</b><span>price for eco items</span></div>
+            <p class="note">Results so far are on synthetic labels. Next: 50+ real photos and a vision-LLM benchmark.</p>
+          </div>
+          <div class="shots">
+            <p class="fig-h">Screens from the live site · <a href="https://weft-five.vercel.app" target="_blank" rel="noopener">weft-five.vercel.app ↗</a></p>
+            <figure class="shot"><a href="img/weft-hero.jpg" target="_blank" rel="noopener"><img src="img/weft-hero.jpg" width="1024" height="768" loading="lazy" alt="Weft home page: a fashion-magazine cover with the large WEFT title, a model photo and a yellow E grade badge, and the line What is your wardrobe really made of?"></a><figcaption>The magazine-style cover.</figcaption></figure>
+            <figure class="shot"><a href="img/weft-fitting-room.jpg" target="_blank" rel="noopener"><img src="img/weft-fitting-room.jpg" width="1024" height="768" loading="lazy" alt="The Fitting Room after reading a sample label: the model read the label with 96% confidence, filled in the composition, and graded the item E, 28 out of 100."></a><figcaption>A label read on the device and graded.</figcaption></figure>
+            <figure class="shot"><a href="img/weft-label-reader.jpg" target="_blank" rel="noopener"><img src="img/weft-label-reader.jpg" width="1024" height="768" loading="lazy" alt="The Label Reader section with headline results: 77% exact match vs 48% for rules, 83% with the OCR cascade, 98.9% right when it doesn't ask, and a 300 KB in-browser model."></a><figcaption>The model, explained on the site.</figcaption></figure>
+            <figure class="shot"><a href="img/weft-investigation.jpg" target="_blank" rel="noopener"><img src="img/weft-investigation.jpg" width="1024" height="768" loading="lazy" alt="Join Life, Investigated: a dot plot of every Zara item's fibre score, Join Life items in blue and regular items in orange, with means of 26 and 25."></a><figcaption>Every Zara item, scored.</figcaption></figure>
+          </div>
+          <div class="figrow">
+            <figure class="fig">
+              <figcaption>How a label photo becomes a grade</figcaption>
+              <div class="diagram" role="img" aria-label="Pipeline: a care-label photo is straightened and read with OCR, a token tagger marks percentages, fibres and garment parts, a normaliser maps spellings to 25 fibres, an assembler repairs mistakes using the 100% rule, and confident readings fill in the label while doubtful ones ask the user to check.">
+                <svg viewBox="0 0 440 250">
+                  <defs><marker id="ar2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0,0 8,4 0,8"/></marker></defs>
+                  <rect x="10" y="16" width="118" height="48" rx="8"/><text x="22" y="37">Label photo</text><text class="sub" x="22" y="53">read on the device</text>
+                  <path d="M128 40 H150" marker-end="url(#ar2)"/>
+                  <rect x="152" y="16" width="136" height="48" rx="8"/><text x="164" y="37">Straighten + OCR</text><text class="sub" x="164" y="53">+ clean-up pass</text>
+                  <path d="M288 40 H310" marker-end="url(#ar2)"/>
+                  <rect class="hl" x="312" y="16" width="118" height="48" rx="8"/><text x="324" y="37">Token tagger</text><text class="sub" x="324" y="53">% · fibre · part</text>
+                  <path d="M371 64 V94" marker-end="url(#ar2)"/>
+                  <rect class="hl" x="312" y="96" width="118" height="48" rx="8"/><text x="324" y="117">Normaliser</text><text class="sub" x="324" y="133">C0TTON → cotton</text>
+                  <path d="M312 120 H290" marker-end="url(#ar2)"/>
+                  <rect class="hl" x="152" y="96" width="136" height="48" rx="8"/><text x="164" y="117">Assemble + repair</text><text class="sub" x="164" y="133">parts add to 100%</text>
+                  <path d="M152 120 H130" marker-end="url(#ar2)"/>
+                  <rect x="10" y="96" width="118" height="48" rx="8"/><text x="22" y="117">Confident?</text><text class="sub" x="22" y="133">review flag</text>
+                  <path d="M69 144 V174" marker-end="url(#ar2)"/><text class="sub" x="76" y="164">yes</text>
+                  <path d="M118 144 L170 174" marker-end="url(#ar2)"/><text class="sub" x="150" y="158">no</text>
+                  <rect x="10" y="176" width="118" height="52" rx="8"/><text x="22" y="197">Fill in + grade</text><text class="sub" x="22" y="213">98.9% correct</text>
+                  <rect x="152" y="176" width="170" height="52" rx="8"/><text x="164" y="197">Ask the user to check</text><text class="sub" x="164" y="213">catches 134 of 139 errors</text>
+                </svg>
+              </div>
+            </figure>
+            <figure class="fig">
+              <figcaption>Exact match on 600 held-out synthetic labels</figcaption>
+              <div class="chart">
+                <svg viewBox="0 0 440 192" role="img" aria-label="Exact match on 600 held-out synthetic labels: rule-based 47.5%, trained 77.2%, trained in browser 76.8%, with OCR cascade 83.3%."><line class="gridl" x1="150.0" y1="16" x2="150.0" y2="176"/><text x="150.0" y="12" text-anchor="middle">0%</text><line class="gridl" x1="212.5" y1="16" x2="212.5" y2="176"/><text x="212.5" y="12" text-anchor="middle">25%</text><line class="gridl" x1="275.0" y1="16" x2="275.0" y2="176"/><text x="275.0" y="12" text-anchor="middle">50%</text><line class="gridl" x1="337.5" y1="16" x2="337.5" y2="176"/><text x="337.5" y="12" text-anchor="middle">75%</text><line class="gridl" x1="400.0" y1="16" x2="400.0" y2="176"/><text x="400.0" y="12" text-anchor="middle">100%</text><g class="row" data-tip="Rule-based reader: 47.5% exact match on 600 held-out labels (what the site used before)"><rect class="hit" x="0" y="18" width="440" height="32"/><text class="lab" x="0" y="33">Rule-based reader</text><text x="0" y="45" style="font-size:10px">what the site used before</text><path class="bar" d="M150,24 H264.8 Q268.8,24 268.8,28 V40 Q268.8,44 264.8,44 H150 Z" fill="var(--c-muted)"/><text class="val" x="274.8" y="38">47.5%</text></g><g class="row" data-tip="Trained reader: 77.2% exact match on 600 held-out labels (full Python model)"><rect class="hit" x="0" y="60" width="440" height="32"/><text class="lab" x="0" y="75">Trained reader</text><text x="0" y="87" style="font-size:10px">full Python model</text><path class="bar" d="M150,66 H339.0 Q343.0,66 343.0,70 V82 Q343.0,86 339.0,86 H150 Z" fill="var(--c1)"/><text class="val" x="349.0" y="80">77.2%</text></g><g class="row" data-tip="Trained, in browser: 76.8% exact match on 600 held-out labels (compressed to 300 KB)"><rect class="hit" x="0" y="102" width="440" height="32"/><text class="lab" x="0" y="117">Trained, in browser</text><text x="0" y="129" style="font-size:10px">compressed to 300 KB</text><path class="bar" d="M150,108 H338.0 Q342.0,108 342.0,112 V124 Q342.0,128 338.0,128 H150 Z" fill="var(--c1)"/><text class="val" x="348.0" y="122">76.8%</text></g><g class="row" data-tip="+ OCR clean-up cascade: 83.3% exact match on 600 held-out labels (second pass when flagged)"><rect class="hit" x="0" y="144" width="440" height="32"/><text class="lab" x="0" y="159">+ OCR clean-up cascade</text><text x="0" y="171" style="font-size:10px">second pass when flagged</text><path class="bar" d="M150,150 H354.2 Q358.2,150 358.2,154 V166 Q358.2,170 354.2,170 H150 Z" fill="var(--c1)"/><text class="val strong" x="364.2" y="164">83.3%</text></g><line class="axis" x1="150" y1="16" x2="150" y2="176"/></svg>
+              </div>
+              <details class="tablev"><summary>Show the numbers as a table</summary>
+                <table><tr><th>Reader</th><th>Exact match</th></tr><tr><td>Rule-based reader</td><td>47.5%</td></tr><tr><td>Trained reader (Python)</td><td>77.2%</td></tr><tr><td>Trained reader, in the browser (300 KB)</td><td>76.8%</td></tr><tr><td>+ OCR clean-up cascade</td><td>83.3%</td></tr></table>
+              </details>
+            </figure>
           </div>
         </article>
         <article class="card wide">
           <div style="display:flex;flex-direction:column;gap:14px">
             <div class="eyebrow">Stream processing · Aalto University · 2026</div>
             <h3>Detecting trading trends in financial tick data</h3>
-            <p>An Apache Flink streaming job in Java for the DEBS 2022 Grand Challenge, built in a team of 3. For every stock symbol it computes two moving averages over 5-minute windows and flags buy/sell signals when they cross.</p>
+            <p>An Apache Flink job in Java (team of 3) that flags buy/sell signals in 24 GB of stock tick data, for the DEBS 2022 Grand Challenge.</p>
             <ul>
-              <li>Processes a full week of data (24 GB, 289M rows, 4,970 symbols) in 57 s on a laptop, 30× faster than our first PyFlink version.</li>
+              <li>A full week in 57 s on a laptop, 30× faster than our PyFlink version.</li>
               <li>Found a parsing rule that silently dropped 91.7% of price events.</li>
-              <li>Results are identical at every level of parallelism, checked with JUnit tests and output comparisons.</li>
+              <li>Identical output at every parallelism level, checked with JUnit tests.</li>
             </ul>
             <div class="tags"><span class="tag">Java</span><span class="tag">Apache Flink</span><span class="tag">Python</span><span class="tag">JUnit</span></div>
             <div class="links"><a href="https://github.com/suzasubedi/trading-trends-flink" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
@@ -268,6 +342,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
             <div class="metric"><b>30×</b><span>faster than our PyFlink prototype</span></div>
             <div class="metric"><b>91.7%</b><span>of price events recovered after fixing a parsing rule</span></div>
             <div class="metric"><b>4,970</b><span>stock symbols tracked</span></div>
+          </div>
+          <div class="shots one">
+            <p class="fig-h">Results explorer we built for the output</p>
+            <figure class="shot"><a href="img/trend-explorer.jpg" target="_blank" rel="noopener"><img src="img/trend-explorer.jpg" width="1400" height="920" loading="lazy" alt="EMA crossover explorer: headline counts (4,970 symbols, 1,857,457 windows, 24,836 signals), a searchable symbol list, and a chart of Philips (PHIA.NL) with EMA38 and EMA100 lines and blue BUY and orange SELL markers over five trading days."></a><figcaption>Per-symbol explorer with every BUY and SELL signal.</figcaption></figure>
+            <figure class="shot"><a href="img/trend-heatmap.jpg" target="_blank" rel="noopener"><img src="img/trend-heatmap.jpg" width="1400" height="330" loading="lazy" alt="Heat map of real crossings by day and hour, busiest at the 09:00 market open, and bars comparing signals per exchange under the literal and strict rules."></a><figcaption>Crossings by day and hour, busiest at the market open.</figcaption></figure>
+          </div>
+          <div class="figrow">
+            <figure class="fig">
+              <figcaption>Dataflow of the Flink job</figcaption>
+              <div class="diagram" role="img" aria-label="Dataflow: daily CSV files are read with one reader per file, parsed and filtered to price events, keyed by symbol, grouped into 5-minute windows keeping the latest event, then EMA38 and EMA100 are updated in keyed state and crossovers are written as buy or sell advisories to a CSV sink.">
+                <svg viewBox="0 0 440 250">
+                  <defs><marker id="ar3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0,0 8,4 0,8"/></marker></defs>
+                  <rect x="10" y="16" width="118" height="48" rx="8"/><text x="22" y="37">Daily CSV files</text><text class="sub" x="22" y="53">1 reader per file</text>
+                  <path d="M128 40 H150" marker-end="url(#ar3)"/>
+                  <rect class="hl" x="152" y="16" width="136" height="48" rx="8"/><text x="164" y="37">Parse + filter</text><text class="sub" x="164" y="53">keeps price events</text>
+                  <path d="M288 40 H310" marker-end="url(#ar3)"/>
+                  <rect x="312" y="16" width="118" height="48" rx="8"/><text x="324" y="37">keyBy(symbol)</text><text class="sub" x="324" y="53">4,970 symbols</text>
+                  <path d="M371 64 V94" marker-end="url(#ar3)"/>
+                  <rect x="312" y="96" width="118" height="48" rx="8"/><text x="324" y="117">5-min window</text><text class="sub" x="324" y="133">keeps latest tick</text>
+                  <path d="M312 120 H290" marker-end="url(#ar3)"/>
+                  <rect class="hl" x="152" y="96" width="136" height="48" rx="8"/><text x="164" y="117">EMA38 / EMA100</text><text class="sub" x="164" y="133">kept in keyed state</text>
+                  <path d="M152 120 H130" marker-end="url(#ar3)"/>
+                  <rect x="10" y="96" width="118" height="48" rx="8"/><text x="22" y="117">Crossover?</text><text class="sub" x="22" y="133">EMA38 vs EMA100</text>
+                  <path d="M69 144 V174" marker-end="url(#ar3)"/>
+                  <rect class="hl" x="10" y="176" width="278" height="52" rx="8"/><text x="22" y="197">BUY / SELL advisory → CSV sink</text><text class="sub" x="22" y="213">24,836 advisories from 1,857,457 windows</text>
+                </svg>
+              </div>
+            </figure>
+            <figure class="fig">
+              <figcaption>Speedup over 1 worker, full week (24 GB)</figcaption>
+              <p class="legend"><span><i style="background:var(--c1)"></i>Measured</span><span><i style="background:var(--c2)"></i>Key-skew bound</span><span><i style="background:none;border-top:2px dashed var(--muted);height:0"></i>Linear</span></p>
+              <div class="chart">
+                <svg viewBox="0 0 452 244" role="img" aria-label="Speedup over one worker for the full week: measured 1.40, 1.65 and 1.90 times at 2, 4 and 8 workers; key skew alone would allow 1.97, 3.64 and 6.97 times."><line class="gridl" x1="60" y1="200.0" x2="410" y2="200.0"/><text x="50" y="204.0" text-anchor="end">0×</text><line class="gridl" x1="60" y1="155.0" x2="410" y2="155.0"/><text x="50" y="159.0" text-anchor="end">2×</text><line class="gridl" x1="60" y1="110.0" x2="410" y2="110.0"/><text x="50" y="114.0" text-anchor="end">4×</text><line class="gridl" x1="60" y1="65.0" x2="410" y2="65.0"/><text x="50" y="69.0" text-anchor="end">6×</text><line class="gridl" x1="60" y1="20.0" x2="410" y2="20.0"/><text x="50" y="24.0" text-anchor="end">8×</text><text x="70" y="218" text-anchor="middle">1</text><text x="180" y="218" text-anchor="middle">2</text><text x="290" y="218" text-anchor="middle">4</text><text x="400" y="218" text-anchor="middle">8</text><text x="235" y="234" text-anchor="middle">Workers (parallelism)</text><polyline points="70,177.5 180,155.0 290,110.0 400,20.0" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="410" y="12.0" text-anchor="end">linear (ideal)</text><polyline points="70,177.5 180,155.7 290,118.1 400,43.2" fill="none" stroke="var(--c2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g class="pt" data-tip="Key-skew bound, 1 worker: 1.00× (best speedup the load balance would allow)"><circle cx="70" cy="177.5" r="12" class="hit"/><circle cx="70" cy="177.5" r="4" fill="var(--c2)" stroke="var(--bg)" stroke-width="2"/></g><g class="pt" data-tip="Key-skew bound, 2 workers: 1.97× (best speedup the load balance would allow)"><circle cx="180" cy="155.7" r="12" class="hit"/><circle cx="180" cy="155.7" r="4" fill="var(--c2)" stroke="var(--bg)" stroke-width="2"/></g><g class="pt" data-tip="Key-skew bound, 4 workers: 3.64× (best speedup the load balance would allow)"><circle cx="290" cy="118.1" r="12" class="hit"/><circle cx="290" cy="118.1" r="4" fill="var(--c2)" stroke="var(--bg)" stroke-width="2"/></g><g class="pt" data-tip="Key-skew bound, 8 workers: 6.97× (best speedup the load balance would allow)"><circle cx="400" cy="43.2" r="12" class="hit"/><circle cx="400" cy="43.2" r="4" fill="var(--c2)" stroke="var(--bg)" stroke-width="2"/></g><polyline points="70,177.5 180,168.5 290,162.9 400,157.2" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g class="pt" data-tip="Measured, 1 worker: 1.00× (median of 3 runs, full week)"><circle cx="70" cy="177.5" r="12" class="hit"/><circle cx="70" cy="177.5" r="4" fill="var(--c1)" stroke="var(--bg)" stroke-width="2"/></g><g class="pt" data-tip="Measured, 2 workers: 1.40× (median of 3 runs, full week)"><circle cx="180" cy="168.5" r="12" class="hit"/><circle cx="180" cy="168.5" r="4" fill="var(--c1)" stroke="var(--bg)" stroke-width="2"/></g><g class="pt" data-tip="Measured, 4 workers: 1.65× (median of 3 runs, full week)"><circle cx="290" cy="162.9" r="12" class="hit"/><circle cx="290" cy="162.9" r="4" fill="var(--c1)" stroke="var(--bg)" stroke-width="2"/></g><g class="pt" data-tip="Measured, 8 workers: 1.90× (median of 3 runs, full week)"><circle cx="400" cy="157.2" r="12" class="hit"/><circle cx="400" cy="157.2" r="4" fill="var(--c1)" stroke="var(--bg)" stroke-width="2"/></g><text class="val" x="409" y="47.2">6.97×</text><text class="val strong" x="409" y="161.2">1.90×</text><line class="axis" x1="60" y1="200" x2="410" y2="200"/></svg>
+              </div>
+              <details class="tablev"><summary>Show the numbers as a table</summary>
+                <table><tr><th>Workers</th><th>Runtime (median)</th><th>Speedup</th><th>Key-skew bound</th></tr><tr><td>1</td><td>108.8 s</td><td>1.00×</td><td>1.00×</td></tr><tr><td>2</td><td>77.4 s</td><td>1.40×</td><td>1.97×</td></tr><tr><td>4</td><td>66.0 s</td><td>1.65×</td><td>3.64×</td></tr><tr><td>8</td><td>57.3 s</td><td>1.90×</td><td>6.97×</td></tr></table>
+              </details>
+            </figure>
           </div>
         </article>
         <article class="card wide">
@@ -421,8 +533,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div><h3>Data</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Apache Flink</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Jupyter</span></div></div>
         <div><h3>Machine learning &amp; AI</h3><div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">scikit-learn</span><span class="tag">Deep learning</span><span class="tag">Transfer learning</span><span class="tag">Tesseract OCR</span></div></div>
         <div><h3>Software</h3><div class="tags"><span class="tag">Java</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Scala</span><span class="tag">HTML / CSS</span><span class="tag">WordPress</span></div></div>
-        <div><h3>Databases &amp; cloud</h3><div class="tags"><span class="tag">Firebase</span><span class="tag">MongoDB</span><span class="tag">Microsoft Azure</span></div></div>
-        <div><h3>Tools</h3><div class="tags"><span class="tag plain">Git</span><span class="tag plain">GitHub</span><span class="tag plain">GitLab</span><span class="tag plain">Conda</span><span class="tag plain">Figma</span><span class="tag plain">Microsoft 365</span></div></div>
+        <div><h3>AI-assisted development</h3><div class="tags"><span class="tag">Claude</span><span class="tag">ChatGPT</span><span class="tag">GitHub Copilot</span><span class="tag plain">Prompt design</span><span class="tag plain">Reviewing and testing AI-generated code</span></div></div>
+        <div><h3>Databases, cloud &amp; tools</h3><div class="tags"><span class="tag">Firebase</span><span class="tag">MongoDB</span><span class="tag">Microsoft Azure</span><span class="tag plain">Git</span><span class="tag plain">GitHub</span><span class="tag plain">GitLab</span><span class="tag plain">Conda</span><span class="tag plain">Figma</span><span class="tag plain">Microsoft 365</span></div></div>
         <div><h3>Languages</h3><div class="tags"><span class="tag plain">English · fluent</span><span class="tag plain">Nepali · fluent</span><span class="tag plain">Hindi · fluent</span><span class="tag plain">Finnish · learning</span><span class="tag plain">Spanish · beginner</span><span class="tag plain">Korean · beginner</span></div></div>
       </div>
     </div>
@@ -445,7 +557,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <footer><div class="wrap"><span>© 2026 Suja Subedi</span><span>Helsinki, Finland</span></div></footer>
 
+<div id="tip" hidden></div>
 <script>
+(function(){
+  var tip=document.getElementById('tip');
+  document.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('pointermove',function(e){tip.textContent=el.getAttribute('data-tip');tip.hidden=false;var x=Math.min(e.clientX+14,innerWidth-250);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px';});
+    el.addEventListener('pointerleave',function(){tip.hidden=true;});
+  });
+})();
 (function(){
   // Copy email
   var btn=document.getElementById('copy');
@@ -511,3 +631,5 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 </body>
 </html>
+
+</body></html>
